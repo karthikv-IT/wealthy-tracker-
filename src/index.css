@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-ink-600/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body antialiased text-ink-900 dark:text-mist-100;
+    background-color: #f1f4f9;
+  }
+
+  html.dark body {
+    background-color: #05060d;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-primary-500/30;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-500/30 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-500/50;
+  }
+
+  /* Visible focus rings for accessibility */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-transparent;
+  }
+
+  /* Native select dropdown options — browser uses system colors by default */
+  select option {
+    background-color: #f1f4f9;
+    color: #0b0f1a;
+  }
+  html.dark select option {
+    background-color: #111627;
+    color: #f8fafc;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Glass surface — the core visual signature of the app */
+  .glass {
+    @apply bg-white/60 dark:bg-white/[0.04] backdrop-blur-xl border border-white/40 dark:border-white/[0.08];
+  }
+
+  .glass-card {
+    @apply glass rounded-xl2 shadow-glass relative overflow-hidden;
+  }
+
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none bg-card-sheen;
+  }
+
+  .app-bg {
+    @apply bg-mist-100 dark:bg-ink-900 bg-aurora-light dark:bg-aurora-dark bg-fixed min-h-screen transition-colors duration-500;
+  }
+
+  .input-base {
+    @apply w-full rounded-xl bg-white/70 dark:bg-white/[0.05] border border-ink-600/10 dark:border-white/10
+      px-4 py-2.5 text-sm text-ink-900 dark:text-mist-100 placeholder:text-ink-900/40 dark:placeholder:text-mist-100/30
+      focus:border-primary-500/60 transition-colors;
+  }
+
+  .label-base {
+    @apply block text-xs font-medium text-ink-900/60 dark:text-mist-100/60 mb-1.5 uppercase tracking-wide;
+  }
+
+  .btn-ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-ink-600/10 dark:bg-white/5 rounded-xl;
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0,
+      rgba(255, 255, 255, 0.25) 40px,
+      rgba(255, 255, 255, 0) 80px
+    );
+    background-size: 500px 100%;
+    animation: shimmer 1.8s infinite linear;
+  }
+
+  .num-tabular {
+    @apply font-mono tabular-nums;
+  }
+}
