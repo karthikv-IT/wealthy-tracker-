@@ -21,7 +21,9 @@ const LANGUAGES = [
   { value: 'English', label: 'English' },
   { value: 'Hindi', label: 'Hindi' },
   { value: 'Tamil', label: 'Tamil' },
-  { value: 'Spanish', label: 'Spanish' },
+  { value: 'japanese', label: 'japanese' },   
+  { value: 'malaiyalam', label: 'malayalam' },
+  { value: 'Telugu', label: 'Telugu' }
 ];
 
 export default function Settings() {
